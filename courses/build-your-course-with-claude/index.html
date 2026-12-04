@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Course With Claude | Sassy &amp; Structured</title>
+<meta name="description" content="A video course for college instructors who want a well-designed course without starting from a blank page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=League+Gothic&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E63950;--rasp:#FF3D7F;--coral:#FB5A3C;--gold:#D4A537;--bone:#F4EDE4;--ink:#241019;--card:#FBF7F2;--line:#D9CFC3;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-weight:300;line-height:1.65;font-size:1.0625rem}
+h1,h2,h3{font-family:"League Gothic",Impact,sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;margin:0 0 .5rem}
+strong,b{font-weight:600}
+a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.amp{font-family:"EB Garamond",Georgia,serif;font-style:italic;color:var(--gold);display:inline-block;transform:rotate(-15deg);font-size:1.5em;line-height:1;margin:0 .1em}
+.wordmark{font-family:"League Gothic",Impact,sans-serif;letter-spacing:.1em;font-size:1.6rem;text-transform:uppercase}
+.wordmark .s{color:var(--ink)}
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bone);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+header.hero{background:var(--ink);color:var(--bone);padding:2.5rem 1.5rem 2.25rem}
+header.hero .inner{max-width:1200px;margin:0 auto}
+header.hero .wordmark .s{color:var(--bone)}
+header.hero h1{font-size:clamp(3rem,8vw,6rem);margin:.75rem 0 .5rem;color:var(--bone)}
+header.hero h1 .hot{color:var(--rasp)}
+header.hero p{max-width:46rem;font-size:1.15rem;margin:.25rem 0}
+.layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:270px 1fr;gap:2.5rem;padding:2rem 1.5rem 4rem}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+nav.course{position:sticky;top:1rem;align-self:start}
+@media (max-width:860px){nav.course{position:static}}
+nav.course h2{font-size:1.5rem}
+nav.course ol{list-style:none;margin:0;padding:0}
+nav.course li a{display:block;padding:.45rem .6rem;border-radius:6px;text-decoration:none;font-weight:400;font-size:.95rem}
+nav.course li a:hover{background:#EADFD2}
+nav.course li a[aria-current="page"]{background:var(--ink);color:var(--bone)}
+.navsec{font-family:"League Gothic",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:1rem 0 .2rem .6rem;font-size:1.05rem}
+.navnum{font-weight:600;margin-right:.25rem}
+.progress{margin-top:1rem;font-size:.9rem}
+main{min-width:0}
+.view h2{font-size:clamp(2.2rem,5vw,3.5rem);color:var(--ink)}
+.view h2 .num{display:block;font-size:.55em;color:var(--red);letter-spacing:.12em}
+.view h2:focus{outline:none}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:500;font-size:.85rem;margin:0 0 .25rem}
+.lead{font-size:1.15rem;max-width:48rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.5rem;margin:1.25rem 0}
+.card h3{font-size:1.4rem}
+.small{font-size:.9rem}
+h3.step{font-size:2rem;margin-top:2.5rem;display:flex;align-items:center;gap:.6rem}
+.badge{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--ink);color:var(--bone);font-size:1.4rem;letter-spacing:0}
+h4{font-family:Poppins,sans-serif;font-weight:600;font-size:1.05rem;margin:0 0 .25rem;text-transform:none;letter-spacing:0}
+h4.pp{font-family:"League Gothic",Impact,sans-serif;font-weight:400;font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;margin-top:1.5rem}
+.video{margin:1.25rem 0 2rem}
+.frame{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--bone);padding:1.5rem}
+.ph-title{font-family:"League Gothic",Impact,sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.06em;text-transform:uppercase;margin:0 0 .5rem;line-height:1.1}
+.video figcaption{margin-top:.6rem}
+.mins{font-size:.9rem;margin-left:.5rem}
+details.transcript{margin-top:.5rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem}
+details.transcript summary{cursor:pointer;font-weight:500}
+.prompt{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0}
+.when{font-size:.92rem;margin:.1rem 0 .6rem}
+.prompt pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.9rem;margin:0 0 .75rem;line-height:1.55}
+.btn,button.copy{display:inline-block;font:500 1rem Poppins,sans-serif;background:var(--ink);color:var(--bone);border:2px solid var(--ink);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer;text-decoration:none}
+.btn:hover,button.copy:hover{background:#3d1d2c}
+.btn.ghost{background:transparent;color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.done{margin-top:2rem;padding:1rem 1.25rem;border:2px dashed var(--ink);border-radius:12px;display:flex;align-items:center;gap:.75rem;font-weight:500}
+.done input{width:1.4rem;height:1.4rem;accent-color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;background:var(--card)}
+caption{text-align:left;font-weight:600;margin-bottom:.4rem}
+th,td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
+thead th{background:var(--ink);color:var(--bone);font-weight:500}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.rules .card{margin:0}
+footer{background:var(--ink);color:var(--bone);padding:2rem 1.5rem;text-align:center}
+footer .wordmark .s{color:var(--bone)}
+footer p{margin:.4rem 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course content</a>
+<header class="hero">
+  <div class="inner">
+    <p class="wordmark"><span class="s">Sassy</span> <span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">and</span> <span class="s">Structured</span></p>
+    <h1>Build Your Course <span class="hot">With Claude</span></h1>
+    <p>A video course for college instructors who want a well-designed course without starting from a blank page.</p>
+  </div>
+</header>
+<div class="layout">
+  <nav class="course" aria-label="Course modules">
+    <h2>Course</h2>
+    <ol><li><a href="#start">Start Here</a></li><li class="navsec" aria-hidden="true">Section 1: Design</li><li><a href="#module-1" data-nav="1"><span class="navnum">1</span> Set Up Your Course-Building Partner<span class="navdone" hidden> <span aria-hidden="true">&#10003;</span><span class="visually-hidden">(finished)</span></span></a></li><li><a href="#module-2" data-nav="2"><span class="navnum">2</span> Map Your Course<span class="navdone" hidden> <span aria-hidden="true">&#10003;</span><span class="visually-hidden">(finished)</span></span></a></li><li><a href="#module-3" data-nav="3"><span class="navnum">3</span> Write Measurable Outcomes<span class="navdone" hidden> <span aria-hidden="true">&#10003;</span><span class="visually-hidden">(finished)</span></span></a></li><li><a href="#module-4" data-nav="4"><span class="navnum">4</span> Design Assessments and Rubrics<span class="navdone" hidden> <span aria-hidden="true">&#10003;</span><span class="visually-hidden">(finished)</span></span></a></li><li class="navsec" aria-hidden="true">Section 2: Build and Deliver</li><li><a href="#module-5" data-nav="5"><span class="navnum">5</span> Build the Learning Materials<span class="navdone" hidden> <span aria-hidden="true">&#10003;</span><span class="visually-hidden">(finished)</span></span></a></li><li><a href="#module-6" data-nav="6"><span class="navnum">6</span> Bring It to Life and Check It<span class="navdone" hidden> <span aria-hidden="true">&#10003;</span><span class="visually-hidden">(finished)</span></span></a></li><li><a href="#finish">Finish</a></li></ol>
+    <p class="progress" id="progress" aria-live="polite"></p>
+  </nav>
+  <main id="main">
+    
+<section class="view" id="start" aria-labelledby="h-start">
+  <p class="eyebrow">Start Here</p>
+  <h2 id="h-start" tabindex="-1">Welcome to the course</h2>
+  <p class="lead">You know your content. This course helps you build the course around it, faster and better aligned, with Claude as your course-building partner. Claude drafts. You decide.</p>
+  
+<figure class="video" data-video="w0">
+  <div class="frame" id="frame-w0">
+    <div class="placeholder"><p class="ph-title">Welcome: Your Course, Built With a Partner</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Welcome: Your Course, Built With a Partner</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Hi, I&#x27;m Beth. I spent twenty years in the classroom, and now I design courses with college faculty for a living. And here&#x27;s what I hear every single semester: &quot;I know my content. I just don&#x27;t have time to build the course.&quot;</p><p>So this course is about one thing: using Claude as your course-building partner. Not to write your course for you. To get you off the blank page, keep your course aligned, and give you back the hours you&#x27;ve been losing to formatting and first drafts.</p><p>We&#x27;ll work in two sections. In Section 1, Design with Claude, you&#x27;ll set up your workspace, map your course, write outcomes you can actually measure, and design assessments that match them. In Section 2, Build and Deliver with Claude, you&#x27;ll build the materials for one module and then use Claude as a reviewer before your students ever see it.</p><p>Every module works the same way. Watch: two short videos. Try: a guided practice with prompts you can copy. Build: add one piece to your Course Build Kit. Reflect: a few honest questions. By the end, your Build Kit holds one complete, checked module of your own course.</p><p>Two ground rules before we start. One: you are the expert. Claude drafts, you decide. Two: no student data goes into Claude. No names, no grades, nothing that identifies a student. We&#x27;ll set that up properly in Module 1. Grab your syllabus, and I&#x27;ll see you there.</p></details>
+</figure>
+  <h3 class="step">How this course works</h3>
+  <p>The course has six modules in two sections. Every module follows the same four steps.</p>
+  <table>
+    <caption>The four steps in every module</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">What you do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Watch</th><td>Two short videos: one explains the idea, one shows every click in Claude.</td></tr>
+      <tr><th scope="row">2. Try it</th><td>Practice with a prompt pack you can copy straight into Claude.</td></tr>
+      <tr><th scope="row">3. Build it</th><td>Add one page to your Course Build Kit using your own course.</td></tr>
+      <tr><th scope="row">4. Reflect</th><td>Answer a few honest questions about what worked and what you decided.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>Course map: 13 videos, about 31 minutes of video in total</caption>
+    <thead><tr><th scope="col">Module</th><th scope="col">Title</th><th scope="col">Videos</th><th scope="col">Build Kit page</th></tr></thead>
+    <tbody><tr><th scope="row">1</th><td>Set Up Your Course-Building Partner</td><td>2 videos, about 5 minutes</td><td>Course Snapshot</td></tr><tr><th scope="row">2</th><td>Map Your Course</td><td>2 videos, about 5 minutes</td><td>Course Map</td></tr><tr><th scope="row">3</th><td>Write Measurable Outcomes</td><td>2 videos, about 4 minutes</td><td>Outcomes</td></tr><tr><th scope="row">4</th><td>Design Assessments and Rubrics</td><td>2 videos, about 5 minutes</td><td>Assessment and Rubric</td></tr><tr><th scope="row">5</th><td>Build the Learning Materials</td><td>2 videos, about 5 minutes</td><td>Module Materials</td></tr><tr><th scope="row">6</th><td>Bring It to Life and Check It</td><td>2 videos, about 5 minutes</td><td>Capstone: My Complete Module</td></tr></tbody>
+  </table>
+  <div class="card">
+    <h3>By the end of the course, you will be able to:</h3>
+    <ol><li>Set up a Claude Project that holds your course context and follows privacy and policy guardrails.</li><li>Use Claude to build a course map that aligns outcomes, practice, and assessment.</li><li>Write measurable course and module outcomes with Claude as a drafting partner.</li><li>Design an aligned assessment and rubric with Claude, then evaluate it for alignment and fairness.</li><li>Create the learning materials and activities for one module with Claude.</li><li>Use Claude to review a module for alignment, accessibility, and instructor presence, then revise it using your own judgment.</li></ol>
+  </div>
+  <h3 class="step">Before you begin</h3>
+  <div class="rules">
+    <div class="card"><h4>You need</h4><ul><li>A Claude account. A paid plan is recommended so you can use Projects.</li><li>Your current syllabus</li><li>The <a href="course-build-kit.pdf">Course Build Kit (PDF)</a></li></ul></div>
+    <div class="card"><h4>Guardrail 1: No student data</h4><p>Never put student names, ID numbers, grades, or identifiable student work into Claude. This protects your students and keeps you in line with FERPA.</p></div>
+    <div class="card"><h4>Guardrail 2: Know your campus policy</h4><p>Check which AI tools your institution approves for your work before you begin.</p></div>
+    <div class="card"><h4>Guardrail 3: You are the expert</h4><p>Claude can be wrong, including about facts and sources. Check everything it writes. Every decision is yours.</p></div>
+  </div>
+  <p class="small">Screens in Claude change often. If a button in a video looks a little different on your screen, the steps still work the same way.</p>
+  <nav class="pager" aria-label="Start navigation"><span></span><a class="btn" href="#module-1">Start Module 1</a></nav>
+</section>
+    
+<section class="view" id="module-1" aria-labelledby="h-module-1">
+  <p class="eyebrow">Section 1: Design with Claude</p>
+  <h2 id="h-module-1" tabindex="-1"><span class="num">Module 1</span> Set Up Your Course-Building Partner</h2>
+  <p class="lead">Before Claude can help you build a course, it needs to know your course. In this module you set up a Claude Project, which is a workspace that remembers your syllabus, your learners, and your rules every time you open it. You also set the guardrails that keep you, your students, and your institution protected.</p>
+  <div class="card">
+    <h3>By the end of this module, you will be able to:</h3>
+    <ol><li>Explain what Claude does well in course design and where your judgment is required.</li><li>Create a Claude Project that holds your course materials and custom instructions.</li><li>Apply privacy and policy guardrails, including keeping all student data out of Claude.</li></ol>
+    <p class="small">Supports course outcome 1: Set up a Claude Project that holds your course context and follows privacy and policy guardrails.</p>
+  </div>
+
+  <h3 class="step"><span class="badge">1</span> Watch</h3>
+  
+<figure class="video" data-video="m1v1">
+  <div class="frame" id="frame-m1v1">
+    <div class="placeholder"><p class="ph-title">What Claude Is (and Is Not) for Course Design</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>What Claude Is (and Is Not) for Course Design</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Let&#x27;s start with what Claude actually is, because it changes how you use it. Claude is an AI model. You talk to it in plain English, and it writes, organizes, rewrites, and checks things with you. Think of it as a very fast, very well-read teaching assistant who has never met your students.</p><p>Here&#x27;s where Claude shines in course design. First drafts: outcomes, instructions, rubrics, discussion prompts. Restructuring: turning a syllabus into a course map. Checking: does this assignment actually measure that outcome? And formatting: the tables and pages that eat your evenings.</p><p>And here&#x27;s where it needs you. Claude doesn&#x27;t know your students, your department, or your field the way you do. It can state something wrong with total confidence, including citations that don&#x27;t exist. So the rule is simple: Claude drafts, you decide. Every fact, every source, every grading decision is yours.</p><p>Now the guardrails. Number one: no student data. No names, no ID numbers, no grades, no student writing that could identify someone. In the U.S., that&#x27;s FERPA, the federal law that protects student education records. Number two: check your institution&#x27;s AI policy. Some campuses approve specific tools, so know the rules where you teach. Number three: tell your students how you used AI in building the course. Modeling that honesty matters.</p><p>In the next video, I&#x27;ll set up a Claude Project for a sample course, Business Communication, so you can watch every click before you do it yourself.</p></details>
+</figure>
+<figure class="video" data-video="m1v2">
+  <div class="frame" id="frame-m1v2">
+    <div class="placeholder"><p class="ph-title">Watch Me: Set Up a Course Project</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Watch Me: Set Up a Course Project</strong> <span class="mins">About 3 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>A Claude Project is a workspace. You upload your course files once and write instructions once, and every chat inside that Project already knows your course. No more pasting your syllabus over and over. Let me show you.</p><p>I&#x27;m in Claude. On the left, I click Projects, then create a new Project. I&#x27;ll name it with the course number and term, BCOM 2300, Spring. Short and findable.</p><p>Now I add knowledge, meaning the files Claude should read. My syllabus, my current assignment list, and my textbook&#x27;s table of contents. Notice what I&#x27;m not uploading: anything with student names or grades. The gradebook stays out.</p><p>Next, the Project instructions. This is where I tell Claude who I am, who my students are, and how I want it to work. I&#x27;m pasting the template from your prompt pack and filling in the brackets. See this line? &quot;Ask me questions before you draft.&quot; That one line makes everything better.</p><p>Now I start a chat inside the Project and run the interview prompt. Claude asks me about my learners, my modality, what I want to change. I answer like I&#x27;m talking to a colleague. Then I ask Claude to summarize my course back to me, and here&#x27;s the important part: I read that summary and correct it. It said my course is face-to-face. It&#x27;s online. I fix it right now, before it becomes the foundation for everything else.</p><p>Your turn. Set up your Project, run the interview, and correct the summary. Then fill in page one of your Course Build Kit, your Course Snapshot. That page goes with you through every module.</p></details>
+</figure>
+
+  <h3 class="step"><span class="badge">2</span> Try it</h3>
+  <p>Create your Project, add your syllabus and one other course file, and paste in the Project instructions. Run the interview prompt, then the summary prompt. Correct at least one thing Claude got wrong or guessed.</p>
+  <h4 class="pp">Prompt pack</h4>
+  <p class="small">Copy a prompt, paste it into your Claude Project, and replace every [bracket] with your own details.</p>
+  
+<div class="prompt">
+  <h4>1. Project instructions template</h4>
+  <p class="when">Paste into your Claude Project instructions. Replace every bracket.</p>
+  <pre id="p-1-1">You are my course design partner. I teach [course number and title] at the [level, such as first-year undergraduate] level. The course is [online, hybrid, or face-to-face] and runs [number] weeks. My students are [brief description: majors, working adults, first-generation, and so on].
+
+How I want you to work:
+- Ask me clarifying questions before you draft anything substantial.
+- Use plain language a first-year student could follow.
+- Keep every outcome, activity, and assessment aligned. Point out anything that is not.
+- Never invent sources, statistics, or citations. If you are unsure, say so.
+- Write in [my preferred tone, such as warm and direct].
+- I will never share student names, grades, or identifiable student work with you.</pre>
+  <button type="button" class="copy" data-target="p-1-1">Copy prompt 1<span class="visually-hidden">: Project instructions template</span></button>
+</div>
+<div class="prompt">
+  <h4>2. Interview me about my course</h4>
+  <p class="when">Run this first, inside your new Project.</p>
+  <pre id="p-1-2">Before we build anything, interview me about this course. Ask me one question at a time, up to 8 questions, about my learners, my modality, what works now, what frustrates me or my students, and what I want students to be able to do by the end. Wait for my answer before asking the next question.</pre>
+  <button type="button" class="copy" data-target="p-1-2">Copy prompt 2<span class="visually-hidden">: Interview me about my course</span></button>
+</div>
+<div class="prompt">
+  <h4>3. Summarize my course back to me</h4>
+  <p class="when">Run after the interview. Correct anything that is wrong.</p>
+  <pre id="p-1-3">Summarize what you now know about my course in a short table: course, level, modality, length, learners, current outcomes, what I want to change, and my non-negotiables. Mark anything you are guessing about with (guess) so I can correct it.</pre>
+  <button type="button" class="copy" data-target="p-1-3">Copy prompt 3<span class="visually-hidden">: Summarize my course back to me</span></button>
+</div>
+
+  <h3 class="step"><span class="badge">3</span> Build it</h3>
+  <div class="card">
+    <p>Fill in <strong>Course Build Kit: Course Snapshot</strong>.</p>
+    <ul><li>Course number and title</li><li>Level and modality</li><li>Who my learners are</li><li>Current course outcomes (as written today)</li><li>What I want to change</li><li>My non-negotiables</li><li>My guardrails (what I will never put into Claude)</li></ul>
+    <p><a href="course-build-kit.pdf">Download the Course Build Kit (PDF)</a></p>
+  </div>
+
+  <h3 class="step"><span class="badge">4</span> Reflect</h3>
+  <ol class="reflect"><li>Where did Claude describe your course correctly, and where did you have to correct it?</li><li>What is one task in course building you are glad to hand to Claude?</li><li>What is one part of your course you will always keep fully in your own hands, and why?</li></ol>
+
+  <div class="done">
+    <input type="checkbox" id="done-1" data-module="1">
+    <label for="done-1">I finished Module 1</label>
+  </div>
+  <nav class="pager" aria-label="Module 1 navigation"><a class="btn ghost" href="#start">Back: Start Here</a><a class="btn" href="#module-2">Next: Module 2</a></nav>
+</section>
+<section class="view" id="module-2" aria-labelledby="h-module-2">
+  <p class="eyebrow">Section 1: Design with Claude</p>
+  <h2 id="h-module-2" tabindex="-1"><span class="num">Module 2</span> Map Your Course</h2>
+  <p class="lead">A course map makes the logic of your course visible. Each row follows one outcome from what students learn, to how they practice, to how they prove it. In this module you use Claude to turn your syllabus into a course map and then hunt for the places where the alignment breaks.</p>
+  <div class="card">
+    <h3>By the end of this module, you will be able to:</h3>
+    <ol><li>Explain alignment as the connection between outcomes, practice, and assessment.</li><li>Use Claude to draft a course map from your existing syllabus.</li><li>Identify and correct at least two alignment gaps in your course map.</li></ol>
+    <p class="small">Supports course outcome 2: Use Claude to build a course map that aligns outcomes, practice, and assessment.</p>
+  </div>
+
+  <h3 class="step"><span class="badge">1</span> Watch</h3>
+  
+<figure class="video" data-video="m2v1">
+  <div class="frame" id="frame-m2v1">
+    <div class="placeholder"><p class="ph-title">Alignment in Plain English</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Alignment in Plain English</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Alignment sounds like jargon, but it&#x27;s really one question: does what I ask students to do match what I said they&#x27;d learn? Researchers call it constructive alignment. That idea comes from John Biggs back in the nineties. I call it following the verb.</p><p>Every row of a course map has three parts. Learn: how students meet the idea. Practice: where they try it with feedback. Prove: how they show you they can do it. If your outcome says analyze, then practice should have them analyze, and the proof should ask them to analyze. Not define. Not list. Analyze.</p><p>Here&#x27;s a broken row from our sample course. The outcome says students will write a persuasive proposal. Practice is a reading quiz. Proof is a multiple-choice exam. Nobody ever writes a proposal. That&#x27;s misalignment, and students feel it even when they can&#x27;t name it.</p><p>The good news? Finding these gaps is exactly the kind of pattern-checking Claude is great at. You still decide how to fix them. Let&#x27;s go build a map.</p></details>
+</figure>
+<figure class="video" data-video="m2v2">
+  <div class="frame" id="frame-m2v2">
+    <div class="placeholder"><p class="ph-title">Watch Me: Turn a Syllabus into a Course Map</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Watch Me: Turn a Syllabus into a Course Map</strong> <span class="mins">About 3 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>I&#x27;m back in my BCOM 2300 Project, so Claude already has my syllabus. I paste the course map prompt. I&#x27;m asking for a table, one row per outcome, with Learn, Practice, and Prove columns, and I&#x27;m telling it to leave a cell blank rather than invent something.</p><p>Look at this. Two rows have empty Practice cells. That&#x27;s not Claude failing; that&#x27;s Claude showing me a real gap in my course. Students meet the idea and then get tested on it with no practice in between.</p><p>Now the audit prompt. I ask Claude to follow the verb across every row and flag any row where the verb changes, plus any outcome that&#x27;s never assessed and any assessment that doesn&#x27;t connect to an outcome. It finds my proposal problem right away.</p><p>I don&#x27;t just accept its fix. I ask for three options, and I pick the one that fits my students: a short proposal draft in week four with peer feedback, before the final. That&#x27;s my call, not Claude&#x27;s.</p><p>Your turn. Build your map, run the audit, and fix at least two gaps. Your map goes onto page two of your Build Kit.</p></details>
+</figure>
+
+  <h3 class="step"><span class="badge">2</span> Try it</h3>
+  <p>Build your course map, run the alignment audit, and choose a fix for at least two problems. Ask for options instead of accepting the first fix.</p>
+  <h4 class="pp">Prompt pack</h4>
+  <p class="small">Copy a prompt, paste it into your Claude Project, and replace every [bracket] with your own details.</p>
+  
+<div class="prompt">
+  <h4>1. Build my course map</h4>
+  <p class="when">Run inside your Project after your syllabus is uploaded.</p>
+  <pre id="p-2-1">Using my syllabus, build a course map as a table with these columns: Module, Outcome, Learn (how students meet the content), Practice (where they try it with feedback), Prove (how they show mastery). Use one row per outcome per module. If my materials do not show something, leave the cell blank. Do not invent activities.</pre>
+  <button type="button" class="copy" data-target="p-2-1">Copy prompt 1<span class="visually-hidden">: Build my course map</span></button>
+</div>
+<div class="prompt">
+  <h4>2. Alignment audit</h4>
+  <p class="when">Run right after the map is built.</p>
+  <pre id="p-2-2">Audit this course map for alignment. Follow the main verb of each outcome across its row. Flag: (1) any row where Practice or Prove asks for a different or lower-level skill than the outcome, (2) any outcome that is never assessed, and (3) any assessment that does not connect to an outcome. Give me a numbered list of problems, most serious first. Do not fix anything yet.</pre>
+  <button type="button" class="copy" data-target="p-2-2">Copy prompt 2<span class="visually-hidden">: Alignment audit</span></button>
+</div>
+<div class="prompt">
+  <h4>3. Fix options with tradeoffs</h4>
+  <p class="when">Run for each problem you want to fix.</p>
+  <pre id="p-2-3">For problem number [#], give me three different ways to fix it. For each option, tell me the tradeoff in my time, student workload, and how well it matches the outcome. Keep each option to three sentences.</pre>
+  <button type="button" class="copy" data-target="p-2-3">Copy prompt 3<span class="visually-hidden">: Fix options with tradeoffs</span></button>
+</div>
+
+  <h3 class="step"><span class="badge">3</span> Build it</h3>
+  <div class="card">
+    <p>Fill in <strong>Course Build Kit: Course Map</strong>.</p>
+    <ul><li>My course map (paste the table or attach it)</li><li>Alignment gap 1 and how I fixed it</li><li>Alignment gap 2 and how I fixed it</li><li>A gap I chose not to fix yet, and why</li></ul>
+    <p><a href="course-build-kit.pdf">Download the Course Build Kit (PDF)</a></p>
+  </div>
+
+  <h3 class="step"><span class="badge">4</span> Reflect</h3>
+  <ol class="reflect"><li>Which gap in your course surprised you most?</li><li>Did you disagree with any of Claude&#x27;s flags? What did you know that Claude did not?</li><li>How might students experience your course differently once these gaps are fixed?</li></ol>
+
+  <div class="done">
+    <input type="checkbox" id="done-2" data-module="2">
+    <label for="done-2">I finished Module 2</label>
+  </div>
+  <nav class="pager" aria-label="Module 2 navigation"><a class="btn ghost" href="#module-1">Back: Module 1</a><a class="btn" href="#module-3">Next: Module 3</a></nav>
+</section>
+<section class="view" id="module-3" aria-labelledby="h-module-3">
+  <p class="eyebrow">Section 1: Design with Claude</p>
+  <h2 id="h-module-3" tabindex="-1"><span class="num">Module 3</span> Write Measurable Outcomes</h2>
+  <p class="lead">Outcomes are the promises your course makes. If a promise cannot be observed, it cannot be assessed, and students cannot tell when they have met it. In this module you use Claude to turn fuzzy goals into outcomes you can see and measure, then break one course outcome into module outcomes.</p>
+  <div class="card">
+    <h3>By the end of this module, you will be able to:</h3>
+    <ol><li>Distinguish a measurable outcome from a topic or a fuzzy goal.</li><li>Revise your course outcomes with Claude using observable action verbs.</li><li>Break one course outcome into aligned module outcomes.</li></ol>
+    <p class="small">Supports course outcome 3: Write measurable course and module outcomes with Claude as a drafting partner.</p>
+  </div>
+
+  <h3 class="step"><span class="badge">1</span> Watch</h3>
+  
+<figure class="video" data-video="m3v1">
+  <div class="frame" id="frame-m3v1">
+    <div class="placeholder"><p class="ph-title">From &quot;Understand&quot; to Something You Can See</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>From &quot;Understand&quot; to Something You Can See</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Quick test. &quot;Students will understand effective business writing.&quot; Can you grade understanding? You can&#x27;t see inside a student&#x27;s head. You can only see what they produce. So a measurable outcome names something you could actually watch a student do.</p><p>A strong outcome has three parts. A verb you can observe, like compose, compare, critique, or design. The content, meaning what they do it to. And often a condition or standard, how well, or with what. Compose a persuasive proposal for a specific audience using evidence. You can see that. You can grade that.</p><p>Bloom&#x27;s taxonomy helps you pick the right level of verb. Remember, understand, apply, analyze, evaluate, create. A first-year course might live in apply and analyze. A capstone should reach evaluate and create. The level should match your learners and your course, not just sound impressive.</p><p>Claude is a fantastic outcome-rewriting partner, as long as you keep one hand on the wheel. It loves fancy verbs. You&#x27;ll make sure they&#x27;re honest. Let&#x27;s go.</p></details>
+</figure>
+<figure class="video" data-video="m3v2">
+  <div class="frame" id="frame-m3v2">
+    <div class="placeholder"><p class="ph-title">Watch Me: Rewrite Outcomes with Claude</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Watch Me: Rewrite Outcomes with Claude</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Here are BCOM 2300&#x27;s current outcomes, straight from the syllabus. &quot;Understand,&quot; &quot;be familiar with,&quot; &quot;appreciate.&quot; Not one of them is observable. I run the rewrite prompt and ask for two versions of each, at the level of my students.</p><p>Claude gives me &quot;synthesize&quot; for a first-year course. That&#x27;s ambitious. I push back: these are first-year students, give me an apply-level version. This back and forth is the real skill. You&#x27;re not taking dictation from Claude. You&#x27;re editing it.</p><p>Next, the stress test. For each outcome, Claude tells me how I&#x27;d actually observe it and what evidence would prove it. If it can&#x27;t name the evidence, the outcome isn&#x27;t done.</p><p>Last, I take one course outcome and ask Claude to break it into module outcomes, the smaller steps students climb in a single module. I check that each one points back up to the course outcome.</p><p>Your turn: rewrite your outcomes, stress test them, and break one into module outcomes. They go on page three of your Build Kit, and they&#x27;ll drive everything we build next.</p></details>
+</figure>
+
+  <h3 class="step"><span class="badge">2</span> Try it</h3>
+  <p>Rewrite your course outcomes, push back on Claude at least once about the level, run the stress test, and break one course outcome into module outcomes.</p>
+  <h4 class="pp">Prompt pack</h4>
+  <p class="small">Copy a prompt, paste it into your Claude Project, and replace every [bracket] with your own details.</p>
+  
+<div class="prompt">
+  <h4>1. Rewrite my outcomes</h4>
+  <p class="when">Paste your current outcomes after the prompt.</p>
+  <pre id="p-3-1">Here are my current course outcomes. For each one, write two measurable versions using an observable action verb, the content, and a condition or standard where it helps. Match the level to my students: [level]. Show a table: Original, Version A, Version B, Bloom&#x27;s level. Flag any original that is really a topic rather than an outcome.
+
+My outcomes:
+[paste outcomes]</pre>
+  <button type="button" class="copy" data-target="p-3-1">Copy prompt 1<span class="visually-hidden">: Rewrite my outcomes</span></button>
+</div>
+<div class="prompt">
+  <h4>2. Break a course outcome into module outcomes</h4>
+  <p class="when">Use one course outcome at a time.</p>
+  <pre id="p-3-2">Break this course outcome into 2 to 4 module outcomes that students could reach in one module of about [number] hours of work. Each module outcome must be measurable and must build toward the course outcome. Show how each one connects back.
+
+Course outcome: [paste]</pre>
+  <button type="button" class="copy" data-target="p-3-2">Copy prompt 2<span class="visually-hidden">: Break a course outcome into module outcomes</span></button>
+</div>
+<div class="prompt">
+  <h4>3. Outcome stress test</h4>
+  <p class="when">Run on your final list.</p>
+  <pre id="p-3-3">Stress test these outcomes. For each one, tell me: (1) what a student would produce or do that I could observe, (2) what evidence would show mastery, and (3) whether the verb level fits [level] students. Mark any outcome where you cannot name clear evidence.</pre>
+  <button type="button" class="copy" data-target="p-3-3">Copy prompt 3<span class="visually-hidden">: Outcome stress test</span></button>
+</div>
+
+  <h3 class="step"><span class="badge">3</span> Build it</h3>
+  <div class="card">
+    <p>Fill in <strong>Course Build Kit: Outcomes</strong>.</p>
+    <ul><li>My revised course outcomes</li><li>The course outcome I broke down</li><li>Its module outcomes</li><li>One verb I changed after pushing back on Claude, and why</li></ul>
+    <p><a href="course-build-kit.pdf">Download the Course Build Kit (PDF)</a></p>
+  </div>
+
+  <h3 class="step"><span class="badge">4</span> Reflect</h3>
+  <ol class="reflect"><li>Which original outcome was the hardest to make measurable, and why?</li><li>Where did your knowledge of your students change what Claude suggested?</li><li>How will you share these outcomes with students so they can see the promises your course makes?</li></ol>
+
+  <div class="done">
+    <input type="checkbox" id="done-3" data-module="3">
+    <label for="done-3">I finished Module 3</label>
+  </div>
+  <nav class="pager" aria-label="Module 3 navigation"><a class="btn ghost" href="#module-2">Back: Module 2</a><a class="btn" href="#module-4">Next: Module 4</a></nav>
+</section>
+<section class="view" id="module-4" aria-labelledby="h-module-4">
+  <p class="eyebrow">Section 1: Design with Claude</p>
+  <h2 id="h-module-4" tabindex="-1"><span class="num">Module 4</span> Design Assessments and Rubrics</h2>
+  <p class="lead">An assessment is the proof that a student met the promise. In this module you use Claude to design an assessment that asks students to do exactly what your outcome says, write clear instructions, build a rubric, and check the whole thing through your students&#x27; eyes.</p>
+  <div class="card">
+    <h3>By the end of this module, you will be able to:</h3>
+    <ol><li>Select an assessment format that matches the verb and level of an outcome.</li><li>Draft clear assignment instructions and an analytic rubric with Claude.</li><li>Evaluate an assessment for alignment, clarity, fairness, and resistance to AI misuse.</li></ol>
+    <p class="small">Supports course outcome 4: Design an aligned assessment and rubric with Claude, then evaluate it for alignment and fairness.</p>
+  </div>
+
+  <h3 class="step"><span class="badge">1</span> Watch</h3>
+  
+<figure class="video" data-video="m4v1">
+  <div class="frame" id="frame-m4v1">
+    <div class="placeholder"><p class="ph-title">Make the Proof Match the Promise</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Make the Proof Match the Promise</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>If your outcome is the promise, your assessment is the proof. And the proof has to use the same verb. If students will compose a proposal, the proof is a proposal they compose, not a quiz about proposals.</p><p>Clear assignments share three things. That&#x27;s the TILT framework, Transparency in Learning and Teaching. Purpose: why this matters. Task: exactly what to do. Criteria: what success looks like. Research on TILT shows that clear purpose, task, and criteria especially help first-generation students and students who are new to college.</p><p>Now, the elephant in the room. Students have AI too. Instead of trying to AI-proof everything, design for the process. Ask for drafts, reflections, choices tied to your class, and work that uses your course&#x27;s own cases. Claude can help you find where an assignment is easy to outsource and how to fix it.</p><p>Let&#x27;s build one: an assignment, instructions, and a rubric, all aligned to one outcome.</p></details>
+</figure>
+<figure class="video" data-video="m4v2">
+  <div class="frame" id="frame-m4v2">
+    <div class="placeholder"><p class="ph-title">Watch Me: Build an Assessment and Rubric</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Watch Me: Build an Assessment and Rubric</strong> <span class="mins">About 3 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>I give Claude my outcome, compose a persuasive proposal, and ask for three assessment options with tradeoffs. I pick the one where students write a proposal to a real campus office. Authentic, and harder to outsource.</p><p>Now the instructions, using purpose, task, and criteria. I tell Claude to write at a first-year reading level with numbered steps and a due-date placeholder. Then I read it and cut anything that sounds like a robot wrote it.</p><p>The rubric. Four criteria, four levels, and each criterion ties back to the outcome. I ask Claude to describe what a student actually does at each level, not just &quot;good&quot; and &quot;excellent.&quot; Vague rubrics are where grading fights start.</p><p>My favorite step, the student-eye check. Claude reads the assignment as a confused student and lists the questions I&#x27;d get in my inbox. Every question it finds is an email I won&#x27;t get later. Then the AI-misuse check shows me where to add a draft check-in.</p><p>Your turn. Build one assessment and its rubric, run both checks, and add them to page four of your Build Kit. That&#x27;s the end of Section 1. You&#x27;ve designed. Next, we build.</p></details>
+</figure>
+
+  <h3 class="step"><span class="badge">2</span> Try it</h3>
+  <p>Choose an assessment format, generate instructions and a rubric, then run the student-eye check and the AI-misuse check. Make at least one change based on each check.</p>
+  <h4 class="pp">Prompt pack</h4>
+  <p class="small">Copy a prompt, paste it into your Claude Project, and replace every [bracket] with your own details.</p>
+  
+<div class="prompt">
+  <h4>1. Assessment options with tradeoffs</h4>
+  <p class="when">Use one outcome at a time.</p>
+  <pre id="p-4-1">Outcome: [paste outcome]. My students: [level and context]. Suggest three assessment formats where students do exactly what this outcome says. For each: a one-sentence description, how well it matches the verb, my grading time, and how easy it would be for a student to outsource it to AI.</pre>
+  <button type="button" class="copy" data-target="p-4-1">Copy prompt 1<span class="visually-hidden">: Assessment options with tradeoffs</span></button>
+</div>
+<div class="prompt">
+  <h4>2. Clear instructions (purpose, task, criteria)</h4>
+  <p class="when">After you choose a format.</p>
+  <pre id="p-4-2">Write student-facing instructions for this assignment using three headings: Purpose (why it matters and which outcome it shows), Task (numbered steps), and Criteria (what success looks like). Use plain language at a first-year reading level. Include a placeholder for the due date. Assignment: [describe]</pre>
+  <button type="button" class="copy" data-target="p-4-2">Copy prompt 2<span class="visually-hidden">: Clear instructions (purpose, task, criteria)</span></button>
+</div>
+<div class="prompt">
+  <h4>3. Analytic rubric</h4>
+  <p class="when">After the instructions are final.</p>
+  <pre id="p-4-3">Build an analytic rubric for this assignment with 3 to 5 criteria and 4 performance levels. Every criterion must connect to the outcome: [paste outcome]. In each cell, describe what the student&#x27;s work actually shows at that level. Avoid vague words like good, excellent, or adequate. Show it as a table with point values that total [points].</pre>
+  <button type="button" class="copy" data-target="p-4-3">Copy prompt 3<span class="visually-hidden">: Analytic rubric</span></button>
+</div>
+<div class="prompt">
+  <h4>4. Student-eye check</h4>
+  <p class="when">Run on the instructions and rubric together.</p>
+  <pre id="p-4-4">Read these instructions and this rubric as a first-year student who is busy, anxious, and new to college. List every question you would email the instructor about, and every place where the instructions and rubric do not match. Then suggest the smallest edit for each.</pre>
+  <button type="button" class="copy" data-target="p-4-4">Copy prompt 4<span class="visually-hidden">: Student-eye check</span></button>
+</div>
+<div class="prompt">
+  <h4>5. AI-misuse check</h4>
+  <p class="when">Run last.</p>
+  <pre id="p-4-5">Look at this assignment and tell me where a student could hand most of the work to an AI tool. For each weak spot, suggest one process-based change, such as a draft check-in, a short reflection, or a connection to our class-specific cases, that keeps the assignment fair and does not add more than 15 minutes of grading per student.</pre>
+  <button type="button" class="copy" data-target="p-4-5">Copy prompt 5<span class="visually-hidden">: AI-misuse check</span></button>
+</div>
+
+  <h3 class="step"><span class="badge">3</span> Build it</h3>
+  <div class="card">
+    <p>Fill in <strong>Course Build Kit: Assessment and Rubric</strong>.</p>
+    <ul><li>The outcome this assessment proves</li><li>Assessment instructions (purpose, task, criteria)</li><li>Rubric</li><li>Changes I made after the student-eye check</li><li>Changes I made after the AI-misuse check</li></ul>
+    <p><a href="course-build-kit.pdf">Download the Course Build Kit (PDF)</a></p>
+  </div>
+
+  <h3 class="step"><span class="badge">4</span> Reflect</h3>
+  <ol class="reflect"><li>How closely does your assessment&#x27;s verb now match your outcome&#x27;s verb?</li><li>Which student question from the student-eye check would you never have predicted?</li><li>What is your stance on students using AI in this assignment, and how will you tell them?</li></ol>
+
+  <div class="done">
+    <input type="checkbox" id="done-4" data-module="4">
+    <label for="done-4">I finished Module 4</label>
+  </div>
+  <nav class="pager" aria-label="Module 4 navigation"><a class="btn ghost" href="#module-3">Back: Module 3</a><a class="btn" href="#module-5">Next: Module 5</a></nav>
+</section>
+<section class="view" id="module-5" aria-labelledby="h-module-5">
+  <p class="eyebrow">Section 2: Build and Deliver with Claude</p>
+  <h2 id="h-module-5" tabindex="-1"><span class="num">Module 5</span> Build the Learning Materials</h2>
+  <p class="lead">Now you build. In this module you use Claude to create the materials for one module of your course: an overview page, a mini-lecture with a slide outline, a practice activity with feedback, and an interactive self-check. Everything you build traces back to your module outcomes.</p>
+  <div class="card">
+    <h3>By the end of this module, you will be able to:</h3>
+    <ol><li>Plan only the materials students need to practice and prove your module outcomes.</li><li>Use Claude to draft a module overview, a mini-lecture outline, and a practice activity.</li><li>Create a simple interactive self-check with Claude and test it before sharing it.</li></ol>
+    <p class="small">Supports course outcome 5: Create the learning materials and activities for one module with Claude.</p>
+  </div>
+
+  <h3 class="step"><span class="badge">1</span> Watch</h3>
+  
+<figure class="video" data-video="m5v1">
+  <div class="frame" id="frame-m5v1">
+    <div class="placeholder"><p class="ph-title">Build Less, Teach More</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Build Less, Teach More</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Here&#x27;s the trap. Once you have a tool that makes content fast, you make too much of it. More readings, more slides, more videos. But more isn&#x27;t better. Better is better. Students need just enough content to practice the outcome, and then they need to practice.</p><p>So before you build anything, ask three questions. What do students need to meet the idea? Where will they practice it with feedback? How will they know they&#x27;re on track? Those answers are your materials list. Everything else is optional.</p><p>And build for every learner from the start. That&#x27;s Universal Design for Learning. Give more than one way in: a short video and a transcript, a reading and a visual. Use real headings, alt text on images, and captions on every video. Accessibility isn&#x27;t a final step. It&#x27;s how you build.</p><p>Claude is fast at all of this, including making small interactive tools, like flashcards or a self-check quiz, that students can click through. Let&#x27;s build a module.</p></details>
+</figure>
+<figure class="video" data-video="m5v2">
+  <div class="frame" id="frame-m5v2">
+    <div class="placeholder"><p class="ph-title">Watch Me: Build a Module&#x27;s Materials</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Watch Me: Build a Module&#x27;s Materials</strong> <span class="mins">About 3 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>I start with the materials plan. I give Claude my module outcomes and ask what students need to meet, practice, and check each one. It suggests eight things. I keep four. Remember: build less.</p><p>The module overview page. Claude drafts a welcome, the outcomes in student language, a checklist of what to do, and how long it should take. I adjust the time estimate, because I know my students read slower than Claude thinks.</p><p>A mini-lecture: a five-minute script and a matching slide outline, one idea per slide. I&#x27;ll record this in my own voice later. Claude gets me past the blank page, and I make it sound like me.</p><p>The practice activity, with feedback built in, so students know how they did before the graded assignment. Then the fun part. I ask Claude to build an interactive self-check, and it builds it right here in the chat as an artifact. I click through every question myself, and I find one where the answer key is wrong. Test everything before students see it.</p><p>Your turn. Build the materials for one module, test your self-check, and add it all to page five of your Build Kit. One module, done well, beats five modules done fast.</p></details>
+</figure>
+
+  <h3 class="step"><span class="badge">2</span> Try it</h3>
+  <p>Plan your materials, then build the overview, one mini-lecture, one practice activity, and one interactive self-check. Click through the self-check yourself and fix anything wrong.</p>
+  <h4 class="pp">Prompt pack</h4>
+  <p class="small">Copy a prompt, paste it into your Claude Project, and replace every [bracket] with your own details.</p>
+  
+<div class="prompt">
+  <h4>1. Materials plan</h4>
+  <p class="when">Start here, before building anything.</p>
+  <pre id="p-5-1">Here are my module outcomes: [paste]. Students have about [number] hours for this module. For each outcome, suggest what students need to (1) meet the idea, (2) practice it with feedback, and (3) check that they are on track. Then recommend the smallest set of materials that covers everything, and tell me what I can skip.</pre>
+  <button type="button" class="copy" data-target="p-5-1">Copy prompt 1<span class="visually-hidden">: Materials plan</span></button>
+</div>
+<div class="prompt">
+  <h4>2. Module overview page</h4>
+  <p class="when">After you choose your materials.</p>
+  <pre id="p-5-2">Write a module overview page for students with these headings: Welcome (2 to 3 sentences, warm and direct), What You Will Be Able to Do (my module outcomes in student-friendly language), Your Checklist (each item with an estimated time), and Where to Get Help. Module outcomes and materials: [paste]</pre>
+  <button type="button" class="copy" data-target="p-5-2">Copy prompt 2<span class="visually-hidden">: Module overview page</span></button>
+</div>
+<div class="prompt">
+  <h4>3. Mini-lecture script and slide outline</h4>
+  <p class="when">One topic at a time.</p>
+  <pre id="p-5-3">Write a 5-minute mini-lecture script on [topic] for [level] students, about 650 words, in a conversational teaching voice. Then give me a matching slide outline with one idea per slide: slide title, 1 to 3 short phrases, and a suggested image with alt text. Connect it to this outcome: [paste].</pre>
+  <button type="button" class="copy" data-target="p-5-3">Copy prompt 3<span class="visually-hidden">: Mini-lecture script and slide outline</span></button>
+</div>
+<div class="prompt">
+  <h4>4. Practice activity with feedback</h4>
+  <p class="when">For each module outcome.</p>
+  <pre id="p-5-4">Design a low-stakes practice activity for this outcome: [paste]. Students should do the same skill the graded assessment will require, at a smaller scale. Include student instructions, an example of strong work, and feedback for the three most common mistakes.</pre>
+  <button type="button" class="copy" data-target="p-5-4">Copy prompt 4<span class="visually-hidden">: Practice activity with feedback</span></button>
+</div>
+<div class="prompt">
+  <h4>5. Interactive self-check</h4>
+  <p class="when">Then test every question yourself.</p>
+  <pre id="p-5-5">Build an interactive self-check quiz as an artifact with [number] questions on [topic] for [level] students. After each answer, show feedback that explains why the answer is right or wrong. Make it keyboard accessible, use real buttons, keep text contrast high, and do not rely on color alone to show right or wrong.</pre>
+  <button type="button" class="copy" data-target="p-5-5">Copy prompt 5<span class="visually-hidden">: Interactive self-check</span></button>
+</div>
+
+  <h3 class="step"><span class="badge">3</span> Build it</h3>
+  <div class="card">
+    <p>Fill in <strong>Course Build Kit: Module Materials</strong>.</p>
+    <ul><li>The module I am building</li><li>My materials plan (what I kept and what I cut)</li><li>Module overview page</li><li>Mini-lecture script and slide outline</li><li>Practice activity</li><li>Self-check: link or description, and what I fixed after testing it</li></ul>
+    <p><a href="course-build-kit.pdf">Download the Course Build Kit (PDF)</a></p>
+  </div>
+
+  <h3 class="step"><span class="badge">4</span> Reflect</h3>
+  <ol class="reflect"><li>What did you cut from Claude&#x27;s suggested materials, and why?</li><li>Where did you have to rewrite Claude&#x27;s draft to make it sound like you?</li><li>What did testing your self-check teach you about reviewing AI-made materials?</li></ol>
+
+  <div class="done">
+    <input type="checkbox" id="done-5" data-module="5">
+    <label for="done-5">I finished Module 5</label>
+  </div>
+  <nav class="pager" aria-label="Module 5 navigation"><a class="btn ghost" href="#module-4">Back: Module 4</a><a class="btn" href="#module-6">Next: Module 6</a></nav>
+</section>
+<section class="view" id="module-6" aria-labelledby="h-module-6">
+  <p class="eyebrow">Section 2: Build and Deliver with Claude</p>
+  <h2 id="h-module-6" tabindex="-1"><span class="num">Module 6</span> Bring It to Life and Check It</h2>
+  <p class="lead">A course is more than its materials. Students need to feel that a real instructor is present. In this module you use Claude to draft discussions, announcements, and feedback in your voice, then use Claude as a reviewer to check your module before students see it. You finish with your capstone: one complete, checked module.</p>
+  <div class="card">
+    <h3>By the end of this module, you will be able to:</h3>
+    <ol><li>Plan how you will show up for students with regular, meaningful interaction.</li><li>Use Claude to draft discussions, announcements, and feedback in your own voice.</li><li>Review a complete module with Claude for alignment, accessibility, and clarity, then revise it.</li></ol>
+    <p class="small">Supports course outcome 6: Use Claude to review a module for alignment, accessibility, and instructor presence, then revise it using your own judgment.</p>
+  </div>
+
+  <h3 class="step"><span class="badge">1</span> Watch</h3>
+  
+<figure class="video" data-video="m6v1">
+  <div class="frame" id="frame-m6v1">
+    <div class="placeholder"><p class="ph-title">You Are the Presence</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>You Are the Presence</strong> <span class="mins">About 2 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>Here&#x27;s what Claude can&#x27;t do: be you. Students don&#x27;t stay in a course because the pages are pretty. They stay because they can tell a real person is paying attention to them. That&#x27;s instructor presence, and it&#x27;s the part of teaching you never outsource.</p><p>What Claude can do is take the busywork out of showing up. Draft your weekly announcement so you only personalize it. Write discussion prompts that make students think instead of just agree. Build a feedback bank of comments you can tailor in seconds. In online courses, that regular, meaningful interaction isn&#x27;t just good teaching; for distance education in the U.S., it&#x27;s also a federal requirement called regular and substantive interaction.</p><p>And then, before students see anything, Claude becomes your reviewer. It checks alignment, clarity, and workload. It can flag accessibility problems like skipped headings or vague link text. But it can&#x27;t see your actual page the way a screen reader does, so you still run your platform&#x27;s accessibility checker. Claude is a second set of eyes, not the final word.</p><p>Let&#x27;s draft the human parts, review the whole module, and finish your capstone.</p></details>
+</figure>
+<figure class="video" data-video="m6v2">
+  <div class="frame" id="frame-m6v2">
+    <div class="placeholder"><p class="ph-title">Watch Me: Claude as Reviewer</p><p>Video coming soon. The full transcript is below.</p></div>
+  </div>
+  <figcaption><strong>Watch Me: Claude as Reviewer</strong> <span class="mins">About 3 minutes</span></figcaption>
+  <details class="transcript"><summary>Read the transcript</summary><p>First, a discussion prompt that requires thinking. I ask Claude for a prompt where students have to take a position and use our course case. No &quot;what did you think of the reading.&quot; Then I ask for two follow-up questions I can use when I reply to students.</p><p>My weekly announcement. I paste two announcements I&#x27;ve written before so Claude learns my voice, and then it drafts this week&#x27;s. I add one personal line about something I noticed in class. That line is the presence. Claude can&#x27;t write it.</p><p>Now the full review. I paste my module overview, my materials, my assessment, and my rubric, and I run the module review prompt. It finds a workload problem, my estimate is four hours and the real total is closer to six, plus a link that just says &quot;click here.&quot; Both fixed in two minutes.</p><p>Last, I ask Claude to write a short note for students about how I used AI to build this course and what I checked myself. Transparency builds trust.</p><p>And that&#x27;s your capstone. One complete, checked module, built with Claude and decided by you. You started this course with a syllabus. You&#x27;re leaving with a workspace, a map, real outcomes, an aligned assessment, materials, and a review process you can repeat for every module that&#x27;s left. Go build the rest. You&#x27;ve got this.</p></details>
+</figure>
+
+  <h3 class="step"><span class="badge">2</span> Try it</h3>
+  <p>Draft a discussion prompt, an announcement in your voice, and a feedback bank. Then run the module review on your complete module, fix the issues you agree with, and run your platform&#x27;s accessibility checker.</p>
+  <h4 class="pp">Prompt pack</h4>
+  <p class="small">Copy a prompt, paste it into your Claude Project, and replace every [bracket] with your own details.</p>
+  
+<div class="prompt">
+  <h4>1. Discussion prompt that requires thinking</h4>
+  <p class="when">One per module outcome you want to discuss.</p>
+  <pre id="p-6-1">Write a discussion prompt for this outcome: [paste]. Students must take a position, use evidence from [course case or reading], and respond to a classmate who disagrees. Avoid summary or opinion-only prompts. Then give me two follow-up questions I can use when I reply to students to push their thinking further.</pre>
+  <button type="button" class="copy" data-target="p-6-1">Copy prompt 1<span class="visually-hidden">: Discussion prompt that requires thinking</span></button>
+</div>
+<div class="prompt">
+  <h4>2. Weekly announcement in my voice</h4>
+  <p class="when">Paste two announcements you have written before.</p>
+  <pre id="p-6-2">Here are two announcements I have written: [paste]. Match my voice. Draft this week&#x27;s announcement for Module [#]. Include: what we are working on, why it matters, what is due and when, and one encouraging line. Leave a bracket where I will add a personal note about my class.</pre>
+  <button type="button" class="copy" data-target="p-6-2">Copy prompt 2<span class="visually-hidden">: Weekly announcement in my voice</span></button>
+</div>
+<div class="prompt">
+  <h4>3. Feedback bank</h4>
+  <p class="when">Use with your rubric.</p>
+  <pre id="p-6-3">Using this rubric: [paste], write a feedback bank with 2 comments for each criterion at each performance level. Each comment should name what the student did, why it matters, and one next step. Keep each under 40 words and in a warm, direct voice so I can personalize it quickly.</pre>
+  <button type="button" class="copy" data-target="p-6-3">Copy prompt 3<span class="visually-hidden">: Feedback bank</span></button>
+</div>
+<div class="prompt">
+  <h4>4. Module review</h4>
+  <p class="when">Paste the full module: overview, materials, assessment, rubric.</p>
+  <pre id="p-6-4">Review this module as an experienced instructional designer. Check and report in a table (Issue, Where, Why it matters, Smallest fix): (1) alignment between outcomes, activities, and assessment, (2) clarity of instructions, (3) realistic workload compared with my time estimate, (4) accessibility in the text: heading order, descriptive link text, alt text needs, and anything that relies on color alone, and (5) places where students may not feel an instructor&#x27;s presence. List the most serious issues first. Do not rewrite the module.</pre>
+  <button type="button" class="copy" data-target="p-6-4">Copy prompt 4<span class="visually-hidden">: Module review</span></button>
+</div>
+
+  <h3 class="step"><span class="badge">3</span> Build it</h3>
+  <div class="card">
+    <p>Fill in <strong>Course Build Kit: Capstone: My Complete Module</strong>.</p>
+    <ul><li>Discussion prompt and my follow-up questions</li><li>This week&#x27;s announcement, with my personal line</li><li>Feedback bank (or where I saved it)</li><li>Module review findings and what I fixed</li><li>Accessibility checker result</li><li>My note to students about how I used AI</li><li>Next module I will build with this process</li></ul>
+    <p><a href="course-build-kit.pdf">Download the Course Build Kit (PDF)</a></p>
+  </div>
+
+  <h3 class="step"><span class="badge">4</span> Reflect</h3>
+  <ol class="reflect"><li>Where in your module will students most clearly feel your presence?</li><li>Which review finding would you have missed on your own?</li><li>What is your process now for building the rest of your course with Claude?</li></ol>
+
+  <div class="done">
+    <input type="checkbox" id="done-6" data-module="6">
+    <label for="done-6">I finished Module 6</label>
+  </div>
+  <nav class="pager" aria-label="Module 6 navigation"><a class="btn ghost" href="#module-5">Back: Module 5</a><a class="btn" href="#finish">Finish the course</a></nav>
+</section>
+    
+<section class="view" id="finish" aria-labelledby="h-finish">
+  <p class="eyebrow">Finish</p>
+  <h2 id="h-finish" tabindex="-1">You built a module. Now build the rest.</h2>
+  <p class="lead">Your Course Build Kit now holds one complete, checked module. The process you used is the process for every module that is left.</p>
+  <div class="card">
+    <h3>Your repeatable process</h3>
+    <ol>
+      <li>Open your Claude Project. Your course context is already there.</li>
+      <li>Write or check the module outcomes (Module 3 prompts).</li>
+      <li>Confirm the course map row for this module (Module 2 prompts).</li>
+      <li>Design the assessment and rubric (Module 4 prompts).</li>
+      <li>Build only the materials students need (Module 5 prompts).</li>
+      <li>Draft the human parts, then review the module (Module 6 prompts).</li>
+      <li>Run your platform's accessibility checker, then publish.</li>
+    </ol>
+  </div>
+  <nav class="pager" aria-label="Finish navigation"><a class="btn ghost" href="#module-6">Back: Module 6</a><a class="btn" href="#start">Back to Start Here</a></nav>
+</section>
+  </main>
+</div>
+<footer>
+  <p class="wordmark"><span class="s">Sassy</span> <span class="amp" aria-hidden="true">&amp;</span><span class="visually-hidden">and</span> <span class="s">Structured</span></p>
+  <p>Structure for the woman who refuses to be boring about it.</p>
+  <p class="small">Claude is a product of Anthropic. This course is independent and is not affiliated with or endorsed by Anthropic.</p>
+</footer>
+<div id="live" class="visually-hidden" aria-live="polite"></div>
+<script>
+const VIDEO_IDS = {
+  "w0": "",
+  "m1v1": "",
+  "m1v2": "",
+  "m2v1": "",
+  "m2v2": "",
+  "m3v1": "",
+  "m3v2": "",
+  "m4v1": "",
+  "m4v2": "",
+  "m5v1": "",
+  "m5v2": "",
+  "m6v1": "",
+  "m6v2": ""
+};
+// Paste each YouTube video ID between the quotes above, for example "m1v1": "dQw4w9WgXcQ".
+(function(){
+  for (const [id, yt] of Object.entries(VIDEO_IDS)) {
+    if (!yt) continue;
+    const frame = document.getElementById('frame-' + id);
+    if (!frame) continue;
+    const title = frame.parentElement.querySelector('figcaption strong').textContent;
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?cc_load_policy=1&rel=0" title="Video: ' + title.replace(/"/g,'&quot;') + '" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  }
+  const views = [...document.querySelectorAll('.view')];
+  const links = [...document.querySelectorAll('nav.course a')];
+  function show(focus){
+    let id = location.hash.slice(1) || 'start';
+    if (!document.getElementById(id) || !document.getElementById(id).classList.contains('view')) id = 'start';
+    views.forEach(v => v.hidden = v.id !== id);
+    links.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+    if (focus) { const h = document.getElementById(id).querySelector('h2'); h && h.focus(); window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', () => show(true));
+  show(false);
+  const KEY = 'bycwc-progress';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+  const total = document.querySelectorAll('.done input').length;
+  function paint(){
+    document.querySelectorAll('.done input').forEach(cb => { cb.checked = !!done[cb.dataset.module]; });
+    document.querySelectorAll('[data-nav]').forEach(a => { a.querySelector('.navdone').hidden = !done[a.dataset.nav]; });
+    const n = Object.values(done).filter(Boolean).length;
+    document.getElementById('progress').textContent = n + ' of ' + total + ' modules finished';
+  }
+  document.querySelectorAll('.done input').forEach(cb => cb.addEventListener('change', () => {
+    done[cb.dataset.module] = cb.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {}
+    paint();
+  }));
+  paint();
+  const live = document.getElementById('live');
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', async () => {
+    const text = document.getElementById(b.dataset.target).textContent;
+    try { await navigator.clipboard.writeText(text); live.textContent = 'Prompt copied. Paste it into Claude.'; }
+    catch(e) { live.textContent = 'Copy did not work. Select the prompt text and copy it by hand.'; }
+    setTimeout(() => live.textContent = '', 4000);
+  }));
+})();
+</script>
+</body>
+</html>
