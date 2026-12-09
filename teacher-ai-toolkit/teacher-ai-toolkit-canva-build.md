@@ -206,3 +206,98 @@ The Teacher-Facing AI Toolkit · Sassy & Structured · Page 2
 - [x] All contractions spelled out
 
 ---
+
+## PAGE 3: FERPA-SAFE BY DESIGN + HOW TO USE THIS TOOLKIT
+
+### Page Content (copy exactly)
+
+**Title (H1):**
+FERPA-SAFE BY DESIGN
+
+**Rule box:**
+Every prompt in this toolkit works with zero student data. Nothing here asks for a name, a grade, an ID number, or a record. Describe the need, never the student.
+
+**Small note under the rule box:**
+This toolkit is not legal advice. Your district policy always comes first.
+
+**Subhead (H2):**
+NEVER PASTE THIS, USE THIS INSTEAD
+
+**Table (2 columns, header row):**
+
+| Never paste this | Use this instead |
+|---|---|
+| Student names, initials, or nicknames | "a student," "a small group," "several students" |
+| Grades, scores, or test results | "working below grade level in [skill]" |
+| Student ID numbers or birthdates | Nothing. The prompt does not need them. |
+| IEP, 504, or health details | The general support, such as "needs text read aloud" |
+| Student writing or work samples | A sample you write yourself |
+| Behavior notes or discipline records | Nothing. Keep these out entirely. |
+| Family names or contact information | "families," "a parent or guardian" |
+
+**Subhead (H2):**
+BEFORE YOU PASTE
+
+**Checklist (4 items with print checkboxes):**
+- No names, initials, or nicknames
+- No grades, scores, or ID numbers
+- No details that could point to one student, such as a rare combination of traits in a small class
+- The prompt describes a need, not a person
+
+**Subhead (H2):**
+HOW TO USE THIS TOOLKIT
+
+**Bulleted list:**
+- Words in [brackets] are yours to fill in, such as [grade level], [subject], or [standard]. Replace the brackets and the words inside them.
+- These prompts work in whatever AI tool your district approves. Copy, paste, and adjust.
+- Every response is a first draft. You review it, revise it, and decide whether to use it. Page 9 has a review checklist.
+- If a response is not quite right, ask for a change in plain words: "Make this shorter" or "Rewrite this at a sixth-grade reading level."
+
+**Footer:**
+The Teacher-Facing AI Toolkit · Sassy & Structured · Page 3
+
+### Layout Notes
+
+| Element | Position | Font | Size | Color |
+|---|---|---|---|---|
+| Background | Full page | — | — | Bone `#F4EDE4` |
+| **Title (the loud element)** | Top left at margin | League Gothic | 44 pt | Lipstick Red `#E63950` (3.57, large text only) |
+| Rule box | Below title, full width | Poppins Medium | 13 pt | Ink text on Bone; thick 6 pt Lipstick Red bar on the left edge (decorative) |
+| Legal note | Directly under rule box | Poppins Light Italic | 9.5 pt | Ink `#241019` (15.54) |
+| H2 subheads | Above each section | League Gothic | 22 pt | Ink `#241019` |
+| Table header row | — | Poppins Medium | 11 pt | Bone text on Ink fill (15.54) |
+| Table body rows | Alternate Bone and a slightly darker Bone (`#EAE0D3`) | Poppins Light | 10.5 pt | Ink text (passes on both fills; see note below) |
+| Checklist | Left half, below table | Poppins Light | 11 pt | Ink; empty square checkboxes in Ink |
+| How to Use list | Right half, beside checklist | Poppins Light | 11 pt | Ink |
+| Footer | Bottom center | Poppins Light | 9 pt | Navy `#1B2A4A` (12.24) |
+| Shield icon | Top right, beside title | — | About 0.6 in | Gold `#D4A537` (decorative only) |
+
+**Contrast note on the alternate row color:** Ink on `#EAE0D3` is 13.84:1, so it passes easily. That color is not an official brand token; it is a tint of Bone for readability only. If you would rather stay strictly on-palette, use plain Bone rows with a thin Ink divider line.
+
+**Bright colors used:** Lipstick Red + Gold (2 of 4). No Coral.
+
+**Icons:** 1 (shield), decorative.
+
+**If the page feels crowded:** This is the densest page. Shrink the table text to 10 pt before you cut any rows. Do not go below 10 pt for print.
+
+**Meaning without color:** The table column headers say "Never paste this" and "Use this instead" in words. There are no red X or green check icons, so nothing relies on color.
+
+### Alt Text
+
+| Image | Alt text |
+|---|---|
+| Shield icon | Mark as decorative |
+| Red bar on rule box | Mark as decorative |
+| Checkbox squares | Mark as decorative (the item text carries the meaning) |
+
+### Accessibility Check for This Page
+
+- [x] One H1, then three H2 subheads, in order
+- [x] Table has a real header row (in Acrobat, tag the first row as table headers with column scope)
+- [x] All body text Ink on Bone or Bone tint (13.84 to 15.54)
+- [x] Lipstick Red only at 44 pt
+- [x] Checklist and bullets built with Canva's list tools
+- [x] No more than 2 brights, 1 icon
+- [x] All contractions spelled out
+
+---
