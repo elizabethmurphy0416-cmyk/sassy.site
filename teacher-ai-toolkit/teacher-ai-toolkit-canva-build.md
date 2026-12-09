@@ -127,3 +127,82 @@ Structure for the woman who refuses to be boring about it.
 - [x] No more than 2 brights
 
 ---
+
+## PAGE 2: STEP 1: CHECK YOUR DISTRICT POLICY FIRST
+
+### Page Content (copy exactly)
+
+**Title (H1):**
+STEP 1: CHECK YOUR DISTRICT POLICY FIRST
+
+**Intro paragraph:**
+Every district sets its own rules for AI, and those rules can change. Before you use any prompt in this toolkit, take five minutes to confirm what your district allows. You are not asking for permission to be a good teacher. You are making sure your prep time is protected.
+
+**Subhead (H2):**
+FIVE QUESTIONS TO ASK YOUR ADMINISTRATOR OR TECHNOLOGY DIRECTOR
+
+**Numbered list:**
+1. Which AI tools are approved for teacher use, and does that approval include my role and grade level?
+2. What counts as student data in our district, and what am I allowed to enter into an approved tool?
+3. Am I expected to note when AI helped me prepare a lesson, a handout, or a message?
+4. Are there guidelines for family communication that I draft with AI, including translated messages?
+5. Who should I contact when I am not sure whether a specific use is allowed?
+
+**Subhead (H2):**
+RECORD YOUR ANSWERS
+
+**Write-in fields (each label followed by a line):**
+- Date I asked:
+- Person who answered:
+- Approved tool or tools:
+- What I may enter:
+- What I may not enter:
+- My contact for questions:
+
+**Closing note (in a box):**
+If your district has not approved an AI tool for teacher use yet, keep this toolkit on hand and wait. The prompts will be ready when you are.
+
+**Footer:**
+The Teacher-Facing AI Toolkit · Sassy & Structured · Page 2
+
+### Layout Notes
+
+| Element | Position | Font | Size | Color |
+|---|---|---|---|---|
+| Background | Full page | — | — | Bone `#F4EDE4` |
+| **Title (the loud element)** | Top, left-aligned at margin, 2 lines | League Gothic | 44 pt | Lipstick Red `#E63950` (3.57, passes as large text only) |
+| Intro paragraph | Below title, max width 6.5 in | Poppins Light | 12 pt | Ink `#241019` (15.54, passes) |
+| H2 subheads | Above each section | League Gothic | 22 pt | Ink `#241019` (15.54, passes) |
+| Numbered questions | Single column, generous line spacing (1.4) | Poppins Light; numbers in Poppins Medium | 12 pt | Ink `#241019` |
+| Write-in labels | Two columns, 3 fields each | Poppins Medium | 11 pt | Ink `#241019` |
+| Write-in lines | After each label, full column width | — | 0.75 pt line | Ink at 60% opacity (decorative) |
+| Closing note box | Bottom, full width | Poppins Light Italic | 11 pt | Ink text on Bone, box outlined in 1 pt Ink |
+| Footer | Bottom center, inside margin | Poppins Light | 9 pt | Navy `#1B2A4A` (12.24, passes) |
+| Clipboard icon | Top right, beside title | — | About 0.6 in | Gold `#D4A537` (decorative only) |
+
+**Bright colors used:** Lipstick Red + Gold (2 of 4). Coral is not used on this page.
+
+**Icons:** 1 (clipboard). It is decorative, so its low contrast on Bone is acceptable.
+
+**Breathing room:** Leave at least 0.3 in between each numbered question. If the page feels crowded in Canva, shorten the write-in lines, not the questions.
+
+**Why the write-in lines are not colored:** Teachers will print this in black and white at school. Ink lines and Ink labels look the same either way.
+
+### Alt Text
+
+| Image | Alt text |
+|---|---|
+| Clipboard icon | Mark as decorative |
+| Write-in lines | Mark as decorative |
+
+### Accessibility Check for This Page
+
+- [x] One H1, then two H2 subheads, in order
+- [x] Body text is Ink on Bone (15.54)
+- [x] Lipstick Red appears only at 44 pt (large text rule)
+- [x] The questions are a real numbered list (use Canva's numbered list button, not typed numbers)
+- [x] Every write-in line has a text label
+- [x] No more than 2 brights, 1 icon
+- [x] All contractions spelled out
+
+---
